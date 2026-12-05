@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vaga Perfeita — Analise, adapte para cada vaga e acompanhe tudo num só lugar.">
+  <title>Vaga Perfeita — Seu próximo emprego começa com um bom currículo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="logo" aria-label="Vaga Perfeita">
+      <span class="logo-icone" aria-hidden="true">💼</span>
+      <span class="logo-nome">Vaga Perfeita</span>
+    </div>
+    <button id="botao-tema" class="botao-tema" type="button" aria-label="Alternar entre modo claro e escuro" aria-pressed="false">🌙 Modo escuro</button>
+  </header>
+
+  <main id="conteudo">
+    <!-- ============ TELA DE ENTRADA ============ -->
+    <section id="tela-entrar" class="tela tela-entrar" aria-labelledby="titulo-entrar">
+      <div class="coluna-esquerda">
+        <h1 id="titulo-entrar">Seu próximo emprego começa com um bom currículo.</h1>
+        <p class="subtitulo">Analise, adapte para cada vaga e acompanhe tudo num só lugar.</p>
+
+        <div class="botoes-entrar">
+          <button id="botao-linkedin" class="botao botao-linkedin" type="button">
+            <span aria-hidden="true">in</span> Entrar com LinkedIn
+          </button>
+          <p class="divisor" aria-hidden="true"><span>ou</span></p>
+          <button id="botao-email" class="botao botao-email" type="button">
+            <span aria-hidden="true">✉️</span> Entrar com e-mail
+          </button>
+          <p id="aviso-linkedin" class="aviso" role="status" hidden>Entrar com LinkedIn ainda não está disponível nesta demonstração. Use o e-mail.</p>
+        </div>
+
+        <p class="privacidade">Ao entrar, você cria sua conta automaticamente. Seus dados ficam só com você.</p>
+      </div>
+
+      <div class="coluna-direita" aria-hidden="true">
+        <div class="decoracao decoracao-1"></div>
+        <div class="decoracao decoracao-2"></div>
+        <div class="decoracao decoracao-3"></div>
+        <article class="cartao-exemplo">
+          <p class="cartao-rotulo">Nota do currículo</p>
+          <p class="cartao-nota">89 <span>de 100</span></p>
+          <p class="cartao-ganho">+25 após adaptar</p>
+          <p class="cartao-antes">Antes: 64</p>
+          <div class="cartao-vaga">
+            <span class="avatar-vaga">M</span>
+            <div>
+              <p class="cartao-vaga-titulo">Analista de RH jr</p>
+              <p class="cartao-vaga-empresa">Magalu · São Paulo</p>
+            </div>
+            <strong class="cartao-vaga-match">89%</strong>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ CRIAR CONTA POR E-MAIL ============ -->
+    <section id="tela-cadastro" class="tela tela-formulario" aria-labelledby="titulo-cadastro" hidden>
+      <div class="formulario-caixa">
+        <h2 id="titulo-cadastro">Crie sua conta</h2>
+        <p class="subtitulo">Informe seus dados para começar.</p>
+        <form id="form-cadastro" novalidate>
+          <label for="campo-nome">Seu nome</label>
+          <input id="campo-nome" name="nome" type="text" autocomplete="name" placeholder="Ex.: Guilherme Sousa" required minlength="2">
+
+          <label for="campo-email">E-mail</label>
+          <input id="campo-email" name="email" type="email" autocomplete="email" placeholder="voce@email.com" required>
+
+          <p id="erro-cadastro" class="erro" role="alert" hidden></p>
+
+          <button class="botao botao-principal" type="submit">Criar minha conta</button>
+        </form>
+        <button id="voltar-entrar" class="link-voltar" type="button">← Voltar</button>
+      </div>
+    </section>
+
+    <!-- ============ CÓDIGO DE 6 DÍGITOS ============ -->
+    <section id="tela-codigo" class="tela tela-formulario" aria-labelledby="titulo-codigo" hidden>
+      <div class="formulario-caixa">
+        <h2 id="titulo-codigo">Digite o código</h2>
+        <p class="subtitulo">Enviamos um código de 6 dígitos para <strong id="email-destino"></strong>.</p>
+
+        <div class="caixa-demo" role="status">
+          <p><strong>Versão de demonstração:</strong> este site ainda não tem servidor, então nenhum e-mail é enviado de verdade.</p>
+          <p>Na versão real, o código chegaria por e-mail (via Supabase ou Firebase). Para testar agora, use o código abaixo:</p>
+          <p class="codigo-demo" id="codigo-demo" aria-label="Código de demonstração">------</p>
+          <button id="copiar-codigo" class="botao-pequeno" type="button">Copiar código</button>
+        </div>
+
+        <form id="form-codigo" novalidate>
+          <label for="campo-codigo">Código de 6 dígitos</label>
+          <input id="campo-codigo" name="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="000000" maxlength="6" required pattern="[0-9]{6}">
+          <p id="erro-codigo" class="erro" role="alert" hidden>Código incorreto. Confira o código e tente de novo.</p>
+          <button class="botao botao-principal" type="submit">Entrar</button>
+        </form>
+        <button id="voltar-cadastro" class="link-voltar" type="button">← Voltar</button>
+        <button id="reenviar-codigo" class="link-voltar" type="button">Gerar um novo código</button>
+      </div>
+    </section>
+
+    <!-- ============ PAINEL ============ -->
+    <section id="tela-painel" class="tela tela-painel" aria-labelledby="titulo-painel" hidden>
+      <div class="painel-topo">
+        <div>
+          <h2 id="titulo-painel">Olá, <span id="nome-usuario">você</span> 👋</h2>
+          <p class="subtitulo">Seu painel de vagas e currículo.</p>
+        </div>
+        <button id="botao-sair" class="botao botao-sair" type="button">Sair</button>
+      </div>
+
+      <div class="grade-painel">
+        <article class="cartao cartao-nota-painel">
+          <p class="cartao-rotulo">Nota do currículo</p>
+          <p class="cartao-nota">89 <span>de 100</span></p>
+          <p class="cartao-ganho">+25 após adaptar</p>
+          <p class="cartao-antes">Antes: 64</p>
+          <p class="dica">Adapte o currículo para a vaga escolhida para subir a nota.</p>
+        </article>
+
+        <article class="cartao">
+          <h3>Vaga em destaque</h3>
+          <p><strong>Analista de RH jr</strong><br>Magalu · São Paulo</p>
+          <p class="match">Compatibilidade: <strong>89%</strong></p>
+          <p>Status: <span class="etiqueta etiqueta-analise">Em análise</span></p>
+        </article>
+
+        <article class="cartao cartao-vagas">
+          <h3>Minhas vagas</h3>
+          <ul id="lista-vagas" class="lista-vagas"></ul>
+        </article>
+
+        <article class="cartao cartao-analisador">
+          <h3>Analisador de currículo</h3>
+          <p>Cole o texto do seu currículo e veja a nota e dicas.</p>
+          <label for="texto-curriculo">Texto do currículo</label>
+          <textarea id="texto-curriculo" rows="7" placeholder="Cole aqui o texto do seu currículo..."></textarea>
+          <button id="botao-analisar" class="botao botao-principal" type="button">Analisar meu currículo</button>
+          <div id="resultado-analise" class="resultado" aria-live="polite" hidden></div>
+        </article>
+
+        <article class="cartao cartao-adaptar">
+          <h3>Adaptar para uma vaga</h3>
+          <p>Escolha uma vaga e veja quais palavras e pontos fortes destacar.</p>
+          <label for="select-vaga">Vaga</label>
+          <select id="select-vaga"></select>
+          <button id="botao-adaptar" class="botao botao-principal" type="button">Gerar adaptação</button>
+          <div id="resultado-adaptacao" class="resultado" aria-live="polite" hidden></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>© 2026 Vaga Perfeita</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
